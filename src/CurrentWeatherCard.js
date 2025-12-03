@@ -9,37 +9,69 @@ import overcast from "./images/icon-overcast.webp";
 import fog from "./images/icon-fog.webp";
 import snow from "./images/icon-snow.webp";
 
-function CurrentWeatherCard() {
+function CurrentWeatherCard({ weather }) {
+  if (!weather || !weather.main) {
+    return (
+      <p className="weather-card">
+        No weather data available yet... Search for your location above.
+      </p>
+    );
+  }
+
+  const iconMap = {
+    Clear: sunny,
+    Drizzle: drizzle,
+    Thunderstorm: storm,
+    Rain: rain,
+    Clouds: partlyCloudy,
+    Overcast: overcast,
+    Fog: fog,
+    Snow: snow,
+  };
+
+  const weatherType = weather?.weather?.[0]?.main;
+  const weatherIcon = iconMap[weatherType] || sunny;
+
   return (
     <div>
       <div className="weather-card">
         <div className="left-card">
           <div className="top-section">
             <div className="location-container">
-              <h2 className="city-name">City Name</h2>
-              <h3 className="date">Date</h3>
+              <h2 className="city-name">{weather?.name}</h2>
+              <h3 className="date">
+                {weather
+                  ? new Date(
+                      (weather.dt + weather.timezone) * 1000
+                    ).toUTCString()
+                  : ""}
+              </h3>
             </div>
             <div className="temperature-container">
-              <img src={sunny} className="weather-icon" alt="weather icon" />
-              <h1 className="temperature">72°</h1>
+              <img
+                src={weatherIcon}
+                className="weather-icon"
+                alt={weatherType}
+              />
+              <h1 className="temperature">{Math.round(weather?.main.temp)}°</h1>
             </div>
           </div>
           <div className="bottom-section">
             <div className="condition-container">
               <p>Feels Like</p>
-              <h3>70°</h3>
+              <h3>{weather.main.feels_like}°</h3>
             </div>
             <div className="condition-container">
               <p>Humidity</p>
-              <h3>70%</h3>
+              <h3>{weather.main.humidity}%</h3>
             </div>
             <div className="condition-container">
               <p>Wind</p>
-              <h3>10km/h</h3>
+              <h3>{weather?.wind.speed}km/h</h3>
             </div>
             <div className="condition-container">
               <p>Precipitation</p>
-              <h3>70mm</h3>
+              <h3>{weather?.rain ? weather.rain["1h"] : 0} mm</h3>
             </div>
           </div>
           <div className="daily-forecast">
@@ -47,37 +79,61 @@ function CurrentWeatherCard() {
             <div className="forecast-container">
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img src={sunny} className="weather-icon" alt={weatherType} />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
               <div className="forecast-day-container">
                 <p>Mon</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
                 <div className="forecast-temp">70° / 50°</div>
               </div>
             </div>
@@ -101,52 +157,9 @@ function CurrentWeatherCard() {
               <div className="span-container">
                 <p>1 PM</p>
                 <img
-                  src={drizzle}
+                  src={weatherIcon}
                   className="weather-icon"
-                  alt="weather icon"
-                />
-              </div>
-              <p>20°</p>
-            </div>
-
-            <div className="hourly-condition-container">
-              <div className="span-container">
-                <p>1 PM</p>
-                <img src={storm} className="weather-icon" alt="weather icon" />
-              </div>
-              <p>20°</p>
-            </div>
-
-            <div className="hourly-condition-container">
-              <div className="span-container">
-                <p>1 PM</p>
-                <img src={rain} className="weather-icon" alt="weather icon" />
-              </div>
-              <p>20°</p>
-            </div>
-
-            <div className="hourly-condition-container">
-              <div className="span-container">
-                <p>1 PM</p>
-                <img src={fog} className="weather-icon" alt="weather icon" />
-              </div>
-              <p>20°</p>
-            </div>
-
-            <div className="hourly-condition-container">
-              <div className="span-container">
-                <p>1 PM</p>
-                <img src={snow} className="weather-icon" alt="weather icon" />
-              </div>
-              <p>20°</p>
-            </div>
-            <div className="hourly-condition-container">
-              <div className="span-container">
-                <p>1 PM</p>
-                <img
-                  src={overcast}
-                  className="weather-icon"
-                  alt="weather icon"
+                  alt={weatherType}
                 />
               </div>
               <p>20°</p>
@@ -156,9 +169,9 @@ function CurrentWeatherCard() {
               <div className="span-container">
                 <p>1 PM</p>
                 <img
-                  src={partlyCloudy}
+                  src={weatherIcon}
                   className="weather-icon"
-                  alt="weather icon"
+                  alt={weatherType}
                 />
               </div>
               <p>20°</p>
@@ -167,7 +180,70 @@ function CurrentWeatherCard() {
             <div className="hourly-condition-container">
               <div className="span-container">
                 <p>1 PM</p>
-                <img src={sunny} className="weather-icon" alt="weather icon" />
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
+              </div>
+              <p>20°</p>
+            </div>
+
+            <div className="hourly-condition-container">
+              <div className="span-container">
+                <p>1 PM</p>
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
+              </div>
+              <p>20°</p>
+            </div>
+
+            <div className="hourly-condition-container">
+              <div className="span-container">
+                <p>1 PM</p>
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
+              </div>
+              <p>20°</p>
+            </div>
+            <div className="hourly-condition-container">
+              <div className="span-container">
+                <p>1 PM</p>
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
+              </div>
+              <p>20°</p>
+            </div>
+
+            <div className="hourly-condition-container">
+              <div className="span-container">
+                <p>1 PM</p>
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
+              </div>
+              <p>20°</p>
+            </div>
+
+            <div className="hourly-condition-container">
+              <div className="span-container">
+                <p>1 PM</p>
+                <img
+                  src={weatherIcon}
+                  className="weather-icon"
+                  alt={weatherType}
+                />
               </div>
               <p>20°</p>
             </div>
